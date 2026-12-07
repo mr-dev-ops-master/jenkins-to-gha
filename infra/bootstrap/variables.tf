@@ -1,7 +1,7 @@
 variable "github_repo" {
   description = "owner/repo allowed to assume the deploy role, e.g. ifynjoku/jenkins-to-gha"
   type        = string
-  default     = "ioc80@yahoo.com/jenkins-to-gha"
+  default     = "YOUR_USERNAME/jenkins-to-gha"
 }
 
 variable "create_oidc_provider" {
