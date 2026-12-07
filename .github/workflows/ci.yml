@@ -1,0 +1,24 @@
+# Caller: PRs = test + plan only; push to main = test + plan + approved apply
+name: ci
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
+
+jobs:
+  pipeline:
+    uses: ./.github/workflows/_deploy.yml
+    with:
+      environment: prod
+      apply: ${{ github.event_name != 'pull_request' }}
+    secrets:
+      AWS_ROLE_ARN: ${{ secrets.AWS_ROLE_ARN }}
+    permissions:
+      id-token: write
+      contents: read
